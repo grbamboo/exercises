@@ -1,0 +1,42 @@
+<!-- pages/admin/editUser/editUser.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">编辑用户</text>
+    <text class="username">{{username}}</text>
+  </view>
+
+  <view class="form">
+    <view class="form-item">
+      <text class="label">角色</text>
+      <radio-group class="radio-group" bindchange="onRoleChange">
+        <label class="radio-item">
+          <radio value="user" checked="{{role === 'user'}}" color="#4A90E2" />
+          <text>学员</text>
+        </label>
+        <label class="radio-item">
+          <radio value="admin" checked="{{role === 'admin'}}" color="#4A90E2" />
+          <text>管理员</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <view class="form-divider">
+      <text>重置密码</text>
+    </view>
+
+    <view class="form-item">
+      <text class="label">新密码</text>
+      <input
+        class="input"
+        type="password"
+        placeholder="不修改请留空"
+        value="{{newPassword}}"
+        bindinput="onPasswordInput"
+      />
+    </view>
+
+    <button class="btn-primary" bindtap="onSubmit" disabled="{{loading}}">
+      {{loading ? '保存中...' : '保存'}}
+    </button>
+  </view>
+</view>

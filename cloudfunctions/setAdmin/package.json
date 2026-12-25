@@ -1,0 +1,5 @@
+{
+  "name": "setAdmin",
+  "version": "1.0.0",
+  "description": "设置或删除管理员权限"
+}

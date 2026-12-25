@@ -1,0 +1,104 @@
+<!-- pages/admin/userRecord/userRecord.wxml -->
+<view class="container">
+  <!-- 用户信息头部 -->
+  <view class="user-header">
+    <view class="user-name">{{username}}</view>
+    <view class="user-stats-summary">
+      <view class="summary-item">
+        <text class="summary-value">{{practiceList.length}}</text>
+        <text class="summary-label">练习次数</text>
+      </view>
+      <view class="summary-divider"></view>
+      <view class="summary-item">
+        <text class="summary-value">{{examList.length}}</text>
+        <text class="summary-label">考试次数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{tabIndex === 0 ? 'active' : ''}}"
+      bindtap="onTabChange"
+      data-index="0"
+    >
+      <text>练习记录</text>
+      <text class="tab-count">{{practiceList.length}}</text>
+    </view>
+    <view 
+      class="tab-item {{tabIndex === 1 ? 'active' : ''}}"
+      bindtap="onTabChange"
+      data-index="1"
+    >
+      <text>考试记录</text>
+      <text class="tab-count">{{examList.length}}</text>
+    </view>
+  </view>
+
+  <!-- 练习记录列表 -->
+  <view class="record-list" wx:if="{{tabIndex === 0}}">
+    <block wx:if="{{practiceList.length > 0}}">
+      <view 
+        class="record-item"
+        wx:for="{{practiceList}}"
+        wx:key="_id"
+        bindtap="onViewDetail"
+        data-paperid="{{item._id}}"
+      >
+        <view class="record-main">
+          <view class="record-title">{{item.bankName || '练习'}}</view>
+          <view class="record-meta">
+            <text class="meta-tag practice">练习</text>
+            <text class="meta-text">{{item.questionCount || item.totalQuestions || 0}}题</text>
+            <text class="meta-text">得分: {{item.score || 0}}分</text>
+          </view>
+        </view>
+        <view class="record-right">
+          <view class="record-time">{{item.submitTimeStr}}</view>
+          <view class="record-detail">
+            <text class="accuracy {{item.accuracy >= 80 ? 'good' : (item.accuracy >= 60 ? 'medium' : 'poor')}}">{{item.accuracy}}%</text>
+            <text class="duration">{{item.durationStr}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无练习记录</text>
+    </view>
+  </view>
+
+  <!-- 考试记录列表 -->
+  <view class="record-list" wx:if="{{tabIndex === 1}}">
+    <block wx:if="{{examList.length > 0}}">
+      <view 
+        class="record-item"
+        wx:for="{{examList}}"
+        wx:key="_id"
+        bindtap="onViewDetail"
+        data-paperid="{{item._id}}"
+      >
+        <view class="record-main">
+          <view class="record-title">{{item.bankName || '考试'}}</view>
+          <view class="record-meta">
+            <text class="meta-tag exam">考试</text>
+            <text class="meta-text">{{item.questionCount || item.totalQuestions || 0}}题</text>
+            <text class="meta-text">得分: {{item.score || 0}}分</text>
+          </view>
+        </view>
+        <view class="record-right">
+          <view class="record-time">{{item.submitTimeStr}}</view>
+          <view class="record-detail">
+            <text class="accuracy {{item.accuracy >= 80 ? 'good' : (item.accuracy >= 60 ? 'medium' : 'poor')}}">{{item.accuracy}}%</text>
+            <text class="duration">{{item.durationStr}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view class="empty-state" wx:else>
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无考试记录</text>
+    </view>
+  </view>
+</view>

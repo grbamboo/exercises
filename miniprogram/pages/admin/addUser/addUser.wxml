@@ -1,0 +1,48 @@
+<!-- pages/admin/addUser/addUser.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">添加用户</text>
+  </view>
+
+  <view class="form">
+    <view class="form-item">
+      <text class="label">用户名</text>
+      <input
+        class="input"
+        type="text"
+        placeholder="3-20个字符"
+        value="{{username}}"
+        bindinput="onUsernameInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">密码</text>
+      <input
+        class="input"
+        type="password"
+        placeholder="至少6个字符"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">角色</text>
+      <radio-group class="radio-group" bindchange="onRoleChange">
+        <label class="radio-item">
+          <radio value="user" checked="{{role === 'user'}}" color="#4A90E2" />
+          <text>学员</text>
+        </label>
+        <label class="radio-item">
+          <radio value="admin" checked="{{role === 'admin'}}" color="#4A90E2" />
+          <text>管理员</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <button class="btn-primary" bindtap="onSubmit" disabled="{{loading}}">
+      {{loading ? '添加中...' : '确定添加'}}
+    </button>
+  </view>
+</view>

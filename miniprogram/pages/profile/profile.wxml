@@ -1,0 +1,67 @@
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="avatar-section">
+      <view class="avatar-wrapper">
+        <image wx:if="{{userInfo.avatarUrl}}" class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+        <text wx:else class="avatar-placeholder">👤</text>
+      </view>
+      <view class="user-basic">
+        <text class="username">{{userInfo.username || '未设置用户名'}}</text>
+        <text class="role-badge">{{userInfo.role === 'admin' ? '管理员' : '学员'}}</text>
+      </view>
+    </view>
+    <view class="user-meta">
+      <text class="meta-text">注册时间：{{userInfo.createTime || '未知'}}</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-title">个人信息管理</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="onEditUsername">
+        <text class="menu-icon">📝</text>
+        <text class="menu-text">修改用户名</text>
+        <text class="arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="onResetPassword">
+        <text class="menu-icon">🔑</text>
+        <text class="menu-text">重置密码</text>
+        <text class="arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="onUpdateWechat">
+        <text class="menu-icon">💬</text>
+        <text class="menu-text">更新微信信息</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+  </view>
+
+  <!-- 自定义输入弹框 -->
+  <view class="input-modal" wx:if="{{showInputModal}}">
+    <view class="modal-mask" bindtap="onCancelInput"></view>
+    <view class="modal-content">
+      <view class="modal-title">{{modalTitle}}</view>
+      <view class="modal-desc">{{modalDesc}}</view>
+      <input
+        class="modal-input"
+        type="{{modalInputType}}"
+        password="{{modalIsPassword}}"
+        placeholder="{{modalPlaceholder}}"
+        value="{{modalValue}}"
+        bindinput="onModalInput"
+        focus="{{showInputModal}}"
+      />
+      <view class="modal-btns">
+        <button class="modal-btn cancel" bindtap="onCancelInput">取消</button>
+        <button class="modal-btn confirm" bindtap="onConfirmInput">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

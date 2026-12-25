@@ -1,0 +1,550 @@
+/* pages/admin/userManage.wxss */
+.tabs {
+  display: flex;
+  background: #ffffff;
+  border-bottom: 1rpx solid #e0e0e0;
+  margin: -20rpx -20rpx 20rpx -20rpx;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  position: relative;
+}
+
+.tab-item text {
+  color: #666666;
+  font-size: 28rpx;
+}
+
+.tab-item.active text {
+  color: #4A90E2;
+  font-weight: bold;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background: #4A90E2;
+  border-radius: 2rpx;
+}
+
+.action-bar {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.action-bar button {
+  flex: 1;
+}
+
+.user-list, .bank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.user-card, .bank-card {
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+}
+
+.user-info, .bank-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.username, .bank-name {
+  color: #333333;
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-right: 16rpx;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  font-size: 24rpx;
+}
+
+.role-badge.admin {
+  background: #FFF3E0;
+  color: #FF9800;
+}
+
+.role-badge.user {
+  background: #E3F2FD;
+  color: #4A90E2;
+}
+
+.bank-category {
+  color: #999999;
+  font-size: 24rpx;
+}
+
+.user-stats, .bank-stats {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.stat {
+  color: #666666;
+  font-size: 24rpx;
+}
+
+.user-actions, .bank-actions {
+  display: flex;
+  gap: 12rpx;
+  justify-content: flex-end;
+}
+
+.btn-small {
+  padding: 10rpx 20rpx;
+  font-size: 24rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+}
+
+.overview-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.overview-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12rpx;
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.overview-card .value {
+  color: #ffffff;
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.overview-card .label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 24rpx;
+}
+
+.chart-container {
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.chart-title {
+  display: block;
+  color: #333333;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.chart-placeholder {
+  height: 400rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+}
+
+.placeholder-text {
+  color: #999999;
+  font-size: 32rpx;
+  margin-bottom: 10rpx;
+}
+
+.placeholder-hint {
+  color: #CCCCCC;
+  font-size: 24rpx;
+}
+
+.data-table {
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+}
+
+.table-title {
+  display: block;
+  color: #333333;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.table-header, .table-row {
+  display: flex;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.table-header .cell {
+  color: #999999;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.table-row .cell {
+  color: #333333;
+  font-size: 24rpx;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.cell {
+  flex: 1;
+  text-align: center;
+}
+
+/* 柱状图样式 */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 300rpx;
+  padding-top: 40rpx;
+}
+
+.bar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  max-width: 80rpx;
+}
+
+.bar {
+  width: 50rpx;
+  min-height: 10rpx;
+  border-radius: 6rpx 6rpx 0 0;
+  transition: height 0.3s ease;
+}
+
+.bar.good {
+  background: linear-gradient(180deg, #52c41a, #73d13d);
+}
+
+.bar.medium {
+  background: linear-gradient(180deg, #faad14, #ffc53d);
+}
+
+.bar.poor {
+  background: linear-gradient(180deg, #ff4d4f, #ff7875);
+}
+
+.bar-label {
+  font-size: 20rpx;
+  color: #666666;
+  margin: 8rpx 0;
+}
+
+.bar-date {
+  font-size: 18rpx;
+  color: #999999;
+}
+
+/* 历史记录样式 */
+.history-section {
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.history-list {
+  margin-top: 20rpx;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-info {
+  flex: 1;
+}
+
+.history-title {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.history-meta {
+  display: flex;
+  gap: 16rpx;
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.history-time {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999999;
+  font-size: 28rpx;
+}
+
+/* 待审核提示条 */
+.pending-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #ff9800 0%, #ffb74d 100%);
+  color: #ffffff;
+  padding: 20rpx 30rpx;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+  font-size: 28rpx;
+}
+
+.pending-banner .arrow {
+  font-size: 32rpx;
+}
+
+/* 状态筛选栏 */
+.filter-bar {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+  background: #f5f5f5;
+  padding: 16rpx;
+  border-radius: 8rpx;
+}
+
+.filter-btn {
+  flex: 1;
+  text-align: center;
+  padding: 12rpx 0;
+  border-radius: 6rpx;
+  font-size: 26rpx;
+  color: #666666;
+  background: #ffffff;
+  position: relative;
+}
+
+.filter-btn.active {
+  background: #4A90E2;
+  color: #ffffff;
+}
+
+.filter-btn .badge {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  background: #ff4d4f;
+  color: #ffffff;
+  font-size: 20rpx;
+  padding: 4rpx 10rpx;
+  border-radius: 20rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  line-height: 32rpx;
+}
+
+/* 审核状态标签 */
+.status-badge {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  font-size: 24rpx;
+  margin-left: 16rpx;
+}
+
+.status-badge.pending {
+  background: #fff7e6;
+  color: #fa8c16;
+}
+
+.status-badge.approved {
+  background: #f6ffed;
+  color: #52c41a;
+}
+
+.status-badge.rejected {
+  background: #fff1f0;
+  color: #ff4d4f;
+}
+
+/* 按钮样式 */
+.btn-success {
+  background: #52c41a;
+  color: #ffffff;
+  border: none;
+}
+
+.btn-success::after {
+  border: none;
+}
+
+/* 主管理员标签 */
+.role-badge.main-admin {
+  background: #e6f7ff;
+  color: #1890ff;
+}
+
+/* 子管理员标签 */
+.role-badge.sub-admin {
+  background: #f6ffed;
+  color: #52c41a;
+}
+
+/* 降级按钮 */
+.btn-warning {
+  background: #faad14;
+  color: #ffffff;
+  border: none;
+}
+
+.btn-warning::after {
+  border: none;
+}
+
+/* 弹窗样式 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: #ffffff;
+  border-radius: 16rpx;
+  width: 600rpx;
+  max-height: 80vh;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.modal-close {
+  font-size: 48rpx;
+  color: #999999;
+  line-height: 1;
+}
+
+.modal-body {
+  padding: 30rpx;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.selected-user {
+  background: #f5f5f5;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.permission-tip {
+  font-size: 26rpx;
+  color: #666666;
+  margin-bottom: 20rpx;
+}
+
+.permission-list {
+  background: #fafafa;
+  border-radius: 8rpx;
+  padding: 10rpx 0;
+}
+
+.permission-item {
+  padding: 16rpx 20rpx;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.checkbox-label text {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.btn-cancel {
+  flex: 1;
+  background: #f5f5f5;
+  color: #666666;
+  border: none;
+}
+
+.btn-cancel::after {
+  border: none;
+}
+
+.btn-confirm {
+  flex: 1;
+  background: #4A90E2;
+  color: #ffffff;
+  border: none;
+}
+
+.btn-confirm::after {
+  border: none;
+}

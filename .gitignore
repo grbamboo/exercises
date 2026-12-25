@@ -1,0 +1,47 @@
+# 微信小程序
+miniprogram/sitemap.json
+miniprogram/project.private.config.json
+
+# 云函数
+cloudfunctions/*/node_modules/
+cloudfunctions/*/.DS_Store
+cloudfunctions/*/*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Temporary
+*.tmp
+*.temp
+.cache/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+project.private.config.json
+project.config.json

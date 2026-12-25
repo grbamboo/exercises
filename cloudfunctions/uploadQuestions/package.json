@@ -1,0 +1,10 @@
+{
+  "name": "uploadQuestions",
+  "version": "1.0.0",
+  "description": "通过Excel导入题库",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "xlsx": "^0.18.5"
+  }
+}

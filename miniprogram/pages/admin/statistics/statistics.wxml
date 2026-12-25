@@ -1,0 +1,117 @@
+<!-- pages/admin/statistics/statistics.wxml -->
+<view class="container">
+  <!-- 时间查询区间 -->
+  <view class="date-filter">
+    <view class="date-input-group">
+      <text class="date-label">开始日期</text>
+      <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+        <view class="date-picker">{{startDate || '请选择'}}</view>
+      </picker>
+    </view>
+    <text class="date-separator">至</text>
+    <view class="date-input-group">
+      <text class="date-label">结束日期</text>
+      <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+        <view class="date-picker">{{endDate || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="filter-actions">
+      <view class="filter-btn" bindtap="onQuery">查询</view>
+      <view class="filter-btn reset" bindtap="onResetDate">重置</view>
+    </view>
+  </view>
+
+  <!-- 导出按钮 -->
+  <view class="export-bar">
+    <view class="export-btn" bindtap="onExportData">
+      <text class="icon">📥</text>
+      <text>导出Excel</text>
+    </view>
+  </view>
+
+  <!-- 概览卡片 -->
+  <view class="overview-cards">
+    <view class="card">
+      <view class="card-value">{{overview.userCount || 0}}</view>
+      <view class="card-label">用户总数</view>
+    </view>
+    <view class="card">
+      <view class="card-value">{{overview.practiceCount || 0}}</view>
+      <view class="card-label">练习次数</view>
+    </view>
+    <view class="card">
+      <view class="card-value">{{overview.totalQuestions || 0}}</view>
+      <view class="card-label">答题总数</view>
+    </view>
+    <view class="card">
+      <view class="card-value">{{overview.accuracy || 0}}%</view>
+      <view class="card-label">正确率</view>
+    </view>
+  </view>
+
+  <!-- 用户列表 -->
+  <view class="user-section">
+    <view class="section-title">用户统计</view>
+    <view class="user-list" wx:if="{{userList.length > 0}}">
+      <view 
+        class="user-item"
+        wx:for="{{userList}}"
+        wx:key="_id"
+        bindtap="onUserTap"
+        data-openid="{{item.openid}}"
+        data-username="{{item.username}}"
+      >
+        <view class="user-info">
+          <view class="user-name">{{item.username}}</view>
+          <view class="user-meta">
+            <text class="role-tag {{item.role === 'admin' ? 'admin' : ''}}">{{item.role === 'admin' ? '管理员' : '学员'}}</text>
+            <text class="count-tag practice">练习{{item.practiceCount || 0}}次</text>
+            <text class="count-tag exam">考试{{item.examCount || 0}}次</text>
+          </view>
+        </view>
+        <view class="user-stats">
+          <view class="stat-item">
+            <text class="stat-value">{{item.totalQuestions || 0}}</text>
+            <text class="stat-label">答题</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-value">{{item.accuracy || 0}}%</text>
+            <text class="stat-label">正确率</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-value">{{item.avgScore || 0}}</text>
+            <text class="stat-label">平均分</text>
+          </view>
+        </view>
+        <view class="arrow">›</view>
+      </view>
+    </view>
+    <view class="empty-state" wx:else>
+      <text>暂无用户数据</text>
+    </view>
+  </view>
+
+  <!-- 图表区域 -->
+  <view class="chart-section">
+    <view class="section-title">每日答题趋势</view>
+    <view class="chart-placeholder" wx:if="{{dailyStats.length === 0}}">
+      <text>暂无数据</text>
+    </view>
+    <view class="chart-container" wx:else>
+      <view class="bar-chart">
+        <view 
+          wx:for="{{dailyStats}}" 
+          wx:key="index"
+          class="bar-item"
+        >
+          <view 
+            class="bar {{item.accuracy >= 80 ? 'good' : (item.accuracy >= 60 ? 'medium' : 'poor')}}"
+            style="height: {{item.accuracy}}%"
+          ></view>
+          <view class="bar-label">{{item.accuracy}}%</view>
+          <view class="bar-date">{{item.date}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,12 @@
+{
+  "name": "upgradeToSubAdmin",
+  "version": "1.0.0",
+  "description": "将普通用户提升为子管理员",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

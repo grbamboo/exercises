@@ -1,0 +1,142 @@
+<!-- pages/admin/userManage.wxml -->
+<view class="container">
+  <!-- 标签页切换 -->
+  <view class="tabs">
+    <view class="tab-item {{currentTab === 'users' ? 'active' : ''}}" bindtap="switchTab" data-tab="users">
+      <text>用户管理</text>
+    </view>
+  </view>
+
+  <!-- 用户管理 -->
+  <view class="tab-content" wx:if="{{currentTab === 'users'}}">
+    <view class="action-bar">
+      <button class="btn-primary" bindtap="onAddUser">添加用户</button>
+    </view>
+
+    <!-- 待审核提示 -->
+    <view class="pending-banner" wx:if="{{pendingCount > 0}}" bindtap="onFilterChange" data-status="pending">
+      <text>有 {{pendingCount}} 个注册申请待审核</text>
+      <text class="arrow">></text>
+    </view>
+
+    <!-- 状态筛选 -->
+    <view class="filter-bar">
+      <view class="filter-btn {{filterStatus === 'all' ? 'active' : ''}}" bindtap="onFilterChange" data-status="all">
+        全部
+      </view>
+      <view class="filter-btn {{filterStatus === 'pending' ? 'active' : ''}}" bindtap="onFilterChange" data-status="pending">
+        待审核
+        <text class="badge" wx:if="{{pendingCount > 0}}">{{pendingCount}}</text>
+      </view>
+      <view class="filter-btn {{filterStatus === 'approved' ? 'active' : ''}}" bindtap="onFilterChange" data-status="approved">
+        已通过
+      </view>
+      <view class="filter-btn {{filterStatus === 'rejected' ? 'active' : ''}}" bindtap="onFilterChange" data-status="rejected">
+        已拒绝
+      </view>
+    </view>
+
+    <view class="user-list">
+      <view class="user-card" wx:for="{{users}}" wx:key="_id">
+        <view class="user-info">
+          <text class="username">{{item.username}}</text>
+          <text class="role-badge {{item.adminType === 'main' ? 'main-admin' : (item.adminType === 'sub' ? 'sub-admin' : (item.role === 'admin' ? 'admin' : 'user'))}}">
+            {{item.adminType === 'main' ? '主管理员' : (item.adminType === 'sub' ? '子管理员' : (item.role === 'admin' ? '管理员' : '学员'))}}
+          </text>
+          <text class="status-badge {{item.status}}">
+            {{item.status === 'pending' ? '待审核' : (item.status === 'approved' ? '已通过' : '已拒绝')}}
+          </text>
+        </view>
+        <view class="user-stats">
+          <text class="stat">答题数: {{item.totalQuestions || 0}}</text>
+          <text class="stat">正确率: {{item.accuracy || 0}}%</text>
+          <text class="stat">平均分: {{item.avgScore || 0}}</text>
+        </view>
+        <view class="user-actions">
+          <!-- 待审核用户显示通过和拒绝按钮 -->
+          <block wx:if="{{item.status === 'pending'}}">
+            <button class="btn-small btn-success" bindtap="onApprove" data-id="{{item.applicationId}}" data-user="{{item}}">通过</button>
+            <button class="btn-small btn-danger" bindtap="onReject" data-id="{{item.applicationId}}" data-user="{{item}}">拒绝</button>
+          </block>
+          <!-- 已通过的用户 -->
+          <block wx:elif="{{item.status === 'approved'}}">
+            <!-- 普通用户显示提升按钮 -->
+            <block wx:if="{{item.role === 'user'}}">
+              <button class="btn-small btn-warning" bindtap="onUpgradeToSubAdmin" data-user="{{item}}">提升</button>
+              <button class="btn-small btn-danger" bindtap="onDeleteUser" data-id="{{item._id}}">删除</button>
+            </block>
+            <!-- 子管理员显示降级按钮 -->
+            <block wx:elif="{{item.adminType === 'sub'}}">
+              <button class="btn-small btn-secondary" bindtap="onEditUser" data-user="{{item}}">编辑</button>
+              <button class="btn-small btn-warning" bindtap="onDemoteToUser" data-user="{{item}}">降级</button>
+            </block>
+            <!-- 主管理员只显示编辑按钮 -->
+            <block wx:elif="{{item.adminType === 'main'}}">
+              <button class="btn-small btn-secondary" bindtap="onEditUser" data-user="{{item}}">编辑</button>
+            </block>
+            <!-- 旧版管理员 -->
+            <block wx:elif="{{item.role === 'admin' && !item.adminType}}">
+              <button class="btn-small btn-secondary" bindtap="onEditUser" data-user="{{item}}">编辑</button>
+              <button class="btn-small btn-danger" bindtap="onDeleteUser" data-id="{{item._id}}">删除</button>
+            </block>
+          </block>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 子管理员权限设置弹窗 -->
+  <view class="modal-mask" wx:if="{{showSubAdminModal}}" bindtap="onCloseSubAdminModal">
+    <view class="modal-content" catchtap="stopBubble">
+      <view class="modal-header">
+        <text class="modal-title">提升为子管理员</text>
+        <text class="modal-close" bindtap="onCloseSubAdminModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="selected-user">
+          <text>用户：{{selectedUser.username}}</text>
+        </view>
+        <view class="permission-tip">该用户将拥有以下权限（默认全部开启）：</view>
+        <view class="permission-list">
+          <view class="permission-item">
+            <checkbox-group bindchange="onPermissionChange" data-permission="userManagement">
+              <label class="checkbox-label">
+                <checkbox value="userManagement" checked="{{subAdminPermissions.userManagement}}" />
+                <text>用户管理</text>
+              </label>
+            </checkbox-group>
+          </view>
+          <view class="permission-item">
+            <checkbox-group bindchange="onPermissionChange" data-permission="questionManagement">
+              <label class="checkbox-label">
+                <checkbox value="questionManagement" checked="{{subAdminPermissions.questionManagement}}" />
+                <text>题库管理</text>
+              </label>
+            </checkbox-group>
+          </view>
+          <view class="permission-item">
+            <checkbox-group bindchange="onPermissionChange" data-permission="statistics">
+              <label class="checkbox-label">
+                <checkbox value="statistics" checked="{{subAdminPermissions.statistics}}" />
+                <text>统计报表</text>
+              </label>
+            </checkbox-group>
+          </view>
+          <view class="permission-item">
+            <checkbox-group bindchange="onPermissionChange" data-permission="exportData">
+              <label class="checkbox-label">
+                <checkbox value="exportData" checked="{{subAdminPermissions.exportData}}" />
+                <text>导出数据</text>
+              </label>
+            </checkbox-group>
+          </view>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="btn-cancel" bindtap="onCloseSubAdminModal">取消</button>
+        <button class="btn-confirm" bindtap="onConfirmUpgrade">确认提升</button>
+      </view>
+    </view>
+  </view>
+
+</view>

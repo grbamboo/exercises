@@ -1,0 +1,223 @@
+<!-- pages/practice/practice.wxml -->
+<!-- WXS模块：用于计算选项是否选中 -->
+<wxs module="utils">
+module.exports = {
+  // 检查数组中是否包含指定值
+  includes: function(arr, val) {
+    if (!arr || !arr.length) return false;
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] === val) return true;
+    }
+    return false;
+  }
+};
+</wxs>
+
+<view class="container">
+  <!-- 调试信息 -->
+  <view class="debug-info" style="display:none;">
+    <text>bankId: {{bankId}}</text>
+    <text>bankName: {{bankName}}</text>
+    <text>paperId: {{paperId}}</text>
+  </view>
+  
+  <!-- 答题设置 -->
+  <view class="settings-card" wx:if="{{!paperId}}">
+    <view class="card-header">
+      <text class="title">{{bankName || '未选择题库'}}</text>
+      <text class="bank-id-hint" wx:if="{{bankId}}">题库ID: {{bankId}}</text>
+    </view>
+
+    <view class="form-item">
+      <text class="label">题目数量</text>
+      <view class="counter">
+        <button class="counter-btn" bindtap="onDecrease" disabled="{{questionCount <= 1}}">-</button>
+        <input class="counter-input" type="number" value="{{questionCount}}" bindinput="onCountInput" />
+        <button class="counter-btn" bindtap="onIncrease">+</button>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">题目类型</text>
+      <picker mode="selector" range="{{typeOptions}}" range-key="name" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker">
+          {{typeOptions[typeIndex].name}}
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">模式</text>
+      <radio-group class="radio-group" bindchange="onModeChange">
+        <label class="radio-item">
+          <radio value="practice" checked="{{mode === 'practice'}}" color="#4A90E2" />
+          <text>练习模式（显示答案）</text>
+        </label>
+        <label class="radio-item">
+          <radio value="exam" checked="{{mode === 'exam'}}" color="#4A90E2" />
+          <text>考试模式（不显示答案）</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <button class="btn-primary" bindtap="onStartPractice" disabled="{{loading}}">
+      {{loading ? '生成中...' : '开始答题'}}
+    </button>
+  </view>
+
+  <!-- 答题区域 -->
+  <view class="question-area" wx:if="{{paperId && currentQuestion}}">
+    <!-- 进度条 -->
+    <view class="progress-bar">
+      <view class="progress-text">
+        <text>{{currentIndex + 1}}/{{questions.length}}</text>
+      </view>
+      <view class="progress-line">
+        <view class="progress-fill" style="width: {{((currentIndex + 1) / questions.length * 100) + '%'}}"></view>
+      </view>
+      <view class="timer" wx:if="{{mode === 'exam'}}">
+        <text>{{timer}}</text>
+      </view>
+    </view>
+
+    <!-- 题目卡片 -->
+    <view class="question-card">
+      <view class="question-type">
+        <text class="type-tag">{{getTypeName(currentQuestion.type)}}</text>
+        <text class="difficulty">{{getDifficultyName(currentQuestion.difficulty)}}</text>
+      </view>
+
+      <view class="question-content">
+        <text class="question-text">{{currentQuestion.question}}</text>
+      </view>
+
+      <!-- 选项（单选/多选） -->
+      <view class="options-list" wx:if="{{currentQuestion.type === 'single' || currentQuestion.type === 'multiple'}}">
+        <!-- 调试信息：显示selectedOptions -->
+        <view style="color:red;font-size:12px;padding:5px;">DEBUG: selectedOptions={{selectedOptions}}, len={{selectedOptions.length}}, type={{currentQuestion.type}}</view>
+        
+        <!-- 单选题 -->
+        <block wx:if="{{currentQuestion.type === 'single'}}">
+          <block wx:for="{{[0,1,2,3]}}" wx:key="*this">
+            <view 
+              class="option-item {{selectedIndex === item + 1 ? 'selected' : ''}}"
+              bindtap="onOptionTap"
+              data-index="{{item}}"
+              data-value="{{currentQuestion.options[item]}}"
+            >
+              <view class="option-radio {{selectedIndex === item + 1 ? 'selected' : ''}}">
+                <text>{{['A','B','C','D'][item]}}</text>
+              </view>
+              <text class="option-text {{selectedIndex === item + 1 ? 'selected' : ''}}">{{currentQuestion.options[item]}}</text>
+            </view>
+          </block>
+        </block>
+        
+        <!-- 多选题 - 使用WXS计算属性 -->
+        <block wx:if="{{currentQuestion.type === 'multiple'}}">
+          <block wx:for="{{[0,1,2,3]}}" wx:key="*this">
+            <view 
+              class="option-item {{utils.includes(selectedOptions, item + 1) ? 'selected' : ''}}"
+              bindtap="onOptionTap"
+              data-index="{{item}}"
+              data-value="{{currentQuestion.options[item]}}"
+            >
+              <view class="option-radio {{utils.includes(selectedOptions, item + 1) ? 'selected' : ''}}">
+                <text>{{['A','B','C','D'][item]}}</text>
+              </view>
+              <text class="option-text {{utils.includes(selectedOptions, item + 1) ? 'selected' : ''}}">{{currentQuestion.options[item]}}</text>
+            </view>
+          </block>
+        </block>
+      </view>
+
+      <!-- 判断题 -->
+      <view class="judge-options" wx:if="{{currentQuestion.type === 'judge'}}">
+        <view
+          class="judge-option {{currentAnswer === 'true' ? 'selected' : ''}}"
+          bindtap="onJudgeSelect"
+          data-value="true"
+        >
+          <text>正确</text>
+        </view>
+        <view
+          class="judge-option {{currentAnswer === 'false' ? 'selected' : ''}}"
+          bindtap="onJudgeSelect"
+          data-value="false"
+        >
+          <text>错误</text>
+        </view>
+      </view>
+
+      <!-- 填空题：每个空一个输入框 -->
+      <view class="fill-inputs" wx:if="{{currentQuestion.type === 'fill'}}">
+        <!-- blankCount > 1：显示多个输入框 -->
+        <block wx:if="{{currentQuestion.blankCount > 1}}">
+          <block wx:for="{{currentQuestion.blankCount}}" wx:key="*this">
+            <view class="fill-input-item">
+              <text class="fill-label">第{{index + 1}}空</text>
+              <input
+                class="fill-input {{fillCorrectArr[index] === true ? 'correct' : (fillCorrectArr[index] === false ? 'wrong' : '')}}"
+                value="{{fillAnswers[index]}}"
+                bindinput="onFillInput"
+                data-index="{{index}}"
+                placeholder="请输入"
+              />
+            </view>
+          </block>
+        </block>
+        <!-- blankCount 为 1 或未定义：单个输入框 -->
+        <block wx:else>
+          <input
+            class="fill-input"
+            value="{{fillAnswers[0]}}"
+            bindinput="onFillInput"
+            data-index="0"
+            placeholder="请输入答案"
+          />
+        </block>
+      </view>
+
+      <!-- 简答题：保持 textarea -->
+      <view class="text-input-area" wx:if="{{currentQuestion.type === 'essay'}}">
+        <textarea
+          class="answer-textarea"
+          placeholder="请输入答案（简答题）"
+          value="{{currentAnswer}}"
+          bindinput="onTextInput"
+          auto-height
+        ></textarea>
+      </view>
+
+      <!-- 练习模式显示答案和解析 -->
+      <view class="answer-area" wx:if="{{mode === 'practice' && showAnswer}}">
+        <view class="correct-answer">
+          <text class="label">正确答案：</text>
+          <text class="value">{{currentQuestion.answer}}</text>
+        </view>
+        <view class="explanation" wx:if="{{currentQuestion.explanation}}">
+          <text class="label">解析：</text>
+          <text class="value">{{currentQuestion.explanation}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="btn-secondary" bindtap="onPrevious" disabled="{{currentIndex === 0}}">
+        上一题
+      </button>
+      <button class="btn-primary" bindtap="onNext">
+        {{currentIndex === questions.length - 1 ? '提交' : '下一题'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 答题卡 -->
+  <view class="answer-sheet" wx:if="{{paperId}}">
+    <button class="sheet-btn" bindtap="onShowSheet">
+      <text>📋 答题卡</text>
+    </button>
+  </view>
+</view>

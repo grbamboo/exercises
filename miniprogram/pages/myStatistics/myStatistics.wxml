@@ -1,0 +1,114 @@
+<!-- pages/myStatistics/myStatistics.wxml -->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <view class="title">我的统计</view>
+    <view class="user-name">{{userInfo.username}}</view>
+  </view>
+
+  <!-- 练习统计 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">练习统计</text>
+    </view>
+    <view class="stats-grid">
+      <view class="stats-item">
+        <text class="value">{{overview.practice.count || 0}}</text>
+        <text class="label">练习次数</text>
+      </view>
+      <view class="stats-item">
+        <text class="value">{{overview.practice.totalQuestions || 0}}</text>
+        <text class="label">总题数</text>
+      </view>
+      <view class="stats-item">
+        <text class="value">{{overview.practice.accuracy || 0}}%</text>
+        <text class="label">正确率</text>
+      </view>
+      <view class="stats-item">
+        <text class="value">{{overview.practice.avgScore || 0}}</text>
+        <text class="label">平均分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 考试统计 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">考试统计</text>
+    </view>
+    <view class="stats-grid">
+      <view class="stats-item exam">
+        <text class="value">{{overview.exam.count || 0}}</text>
+        <text class="label">考试次数</text>
+      </view>
+      <view class="stats-item exam">
+        <text class="value">{{overview.exam.totalQuestions || 0}}</text>
+        <text class="label">总题数</text>
+      </view>
+      <view class="stats-item exam">
+        <text class="value">{{overview.exam.accuracy || 0}}%</text>
+        <text class="label">正确率</text>
+      </view>
+      <view class="stats-item exam">
+        <text class="value">{{overview.exam.avgScore || 0}}</text>
+        <text class="label">平均分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 练习历史 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">练习历史</text>
+    </view>
+    <view class="history-list">
+      <view 
+        class="history-item" 
+        wx:for="{{practiceHistory}}" 
+        wx:key="_id"
+        bindtap="onViewDetail"
+        data-id="{{item._id}}"
+      >
+        <view class="history-info">
+          <text class="bank-name">{{item.bankName || '练习'}}</text>
+          <text class="submit-time">{{item.submitTimeStr}}</text>
+        </view>
+        <view class="history-score">
+          <text class="score {{item.score >= 60 ? 'pass' : 'fail'}}">{{item.score || 0}}分</text>
+          <text class="accuracy">{{item.totalQuestions || 0}}题 / {{item.correctQuestions || 0}}正确</text>
+        </view>
+      </view>
+      <view wx:if="{{practiceHistory.length === 0}}" class="empty-tip">
+        <text>暂无练习记录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 考试历史 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">考试历史</text>
+    </view>
+    <view class="history-list">
+      <view 
+        class="history-item exam" 
+        wx:for="{{examHistory}}" 
+        wx:key="_id"
+        bindtap="onViewDetail"
+        data-id="{{item._id}}"
+      >
+        <view class="history-info">
+          <text class="bank-name">{{item.bankName || '考试'}}</text>
+          <text class="submit-time">{{item.submitTimeStr}}</text>
+        </view>
+        <view class="history-score">
+          <text class="score {{item.score >= 60 ? 'pass' : 'fail'}}">{{item.score || 0}}分</text>
+          <text class="accuracy">{{item.totalQuestions || 0}}题 / {{item.correctQuestions || 0}}正确</text>
+        </view>
+      </view>
+      <view wx:if="{{examHistory.length === 0}}" class="empty-tip">
+        <text>暂无考试记录</text>
+      </view>
+    </view>
+  </view>
+</view>

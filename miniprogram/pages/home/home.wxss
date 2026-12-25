@@ -1,0 +1,355 @@
+/* pages/home/home.wxss */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  margin-bottom: 30rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.greeting {
+  color: #333333;
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-right: 16rpx;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  background: #E3F2FD;
+  color: #4A90E2;
+  border-radius: 4rpx;
+  font-size: 24rpx;
+}
+
+.logout {
+  color: #999999;
+  font-size: 28rpx;
+}
+
+.stats-section {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 16rpx;
+  padding: 40rpx 30rpx;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-value {
+  color: #ffffff;
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 24rpx;
+}
+
+.section {
+  margin-bottom: 40rpx;
+}
+
+.section-header {
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  color: #333333;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.bank-list {
+  background: #ffffff;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.bank-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.bank-card:last-child {
+  border-bottom: none;
+}
+
+.bank-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.bank-name {
+  color: #333333;
+  font-size: 30rpx;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.bank-category {
+  color: #999999;
+  font-size: 24rpx;
+}
+
+.bank-stats {
+  display: flex;
+  align-items: center;
+  margin-right: 20rpx;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+}
+
+.stat-item .icon {
+  font-size: 28rpx;
+  margin-right: 6rpx;
+}
+
+.stat-item .text {
+  color: #999999;
+  font-size: 26rpx;
+}
+
+.bank-action {
+  width: 40rpx;
+}
+
+.arrow {
+  color: #CCCCCC;
+  font-size: 48rpx;
+}
+
+.empty-state {
+  padding: 100rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  color: #999999;
+  font-size: 28rpx;
+}
+
+.paper-list {
+  background: #ffffff;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.paper-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.paper-card:last-child {
+  border-bottom: none;
+}
+
+.paper-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.paper-name {
+  color: #333333;
+  font-size: 30rpx;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.paper-time {
+  color: #999999;
+  font-size: 24rpx;
+}
+
+.paper-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.score {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 6rpx;
+}
+
+.score.pass {
+  color: #4CAF50;
+}
+
+.score.fail {
+  color: #FF6B6B;
+}
+
+.accuracy {
+  color: #999999;
+  font-size: 24rpx;
+}
+
+/* 管理员快捷入口 */
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20rpx;
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+}
+
+.admin-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 10rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+}
+
+.admin-btn .icon {
+  font-size: 48rpx;
+  margin-bottom: 10rpx;
+}
+
+.admin-btn .text {
+  font-size: 24rpx;
+  color: #333333;
+}
+
+/* 普通用户统计入口 */
+.stats-summary {
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.stats-row:last-child {
+  border-bottom: none;
+}
+
+.stats-row .label {
+  color: #666666;
+  font-size: 28rpx;
+}
+
+.stats-row .value {
+  color: #333333;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.stats-row.exam {
+  background: #fff5f0;
+  margin: 0 -30rpx;
+  padding: 20rpx 30rpx;
+  border-bottom: none;
+  border-radius: 0 0 12rpx 12rpx;
+}
+
+.stats-row.exam .label {
+  color: #ff7f50;
+}
+
+.stats-row.exam .value {
+  color: #ff7f50;
+}
+
+.user-stats-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  color: #4A90E2;
+  font-size: 28rpx;
+}
+
+.user-stats-btn .arrow {
+  color: #4A90E2;
+  font-size: 36rpx;
+}
+
+/* 个人中心入口 */
+.profile-section {
+  margin-top: 40rpx;
+  margin-bottom: 60rpx;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.profile-left {
+  display: flex;
+  align-items: center;
+}
+
+.profile-icon {
+  font-size: 56rpx;
+  margin-right: 24rpx;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-title {
+  color: #333333;
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.profile-desc {
+  color: #999999;
+  font-size: 24rpx;
+}

@@ -1,0 +1,175 @@
+<!-- pages/home/home.wxml -->
+<view class="container">
+  <!-- 顶部信息 -->
+  <view class="header">
+    <view class="user-info">
+      <text class="greeting">你好，{{userInfo.username || '用户'}}</text>
+      <text class="role-badge">
+        {{userInfo.adminType === 'main' ? '主管理员' : (userInfo.adminType === 'sub' ? '子管理员' : (userInfo.role === 'admin' ? '管理员' : '学员'))}}
+      </text>
+    </view>
+    <view class="logout" bindtap="onLogout">
+      <text>退出</text>
+    </view>
+  </view>
+
+  <!-- 主管理员快捷入口 -->
+  <view class="section" wx:if="{{isMainAdmin}}">
+    <view class="section-header">
+      <text class="section-title">管理功能</text>
+    </view>
+    <view class="admin-grid">
+      <view class="admin-btn" bindtap="goToAdmin" data-type="users">
+        <text class="icon">👥</text>
+        <text class="text">用户管理</text>
+      </view>
+      <view class="admin-btn" bindtap="goToAdmin" data-type="questions">
+        <text class="icon">📚</text>
+        <text class="text">题库管理</text>
+      </view>
+      <view class="admin-btn" bindtap="goToAdmin" data-type="statistics">
+        <text class="icon">📊</text>
+        <text class="text">统计报表</text>
+      </view>
+      <view class="admin-btn" bindtap="onExportData">
+        <text class="icon">📥</text>
+        <text class="text">导出数据</text>
+      </view>
+      <view class="admin-btn" bindtap="goToAdmin" data-type="invitation">
+        <text class="icon">🔑</text>
+        <text class="text">邀请码</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 子管理员快捷入口（根据权限显示） -->
+  <view class="section" wx:if="{{isAdmin && !isMainAdmin}}">
+    <view class="section-header">
+      <text class="section-title">管理功能</text>
+    </view>
+    <view class="admin-grid">
+      <view class="admin-btn" bindtap="goToAdmin" data-type="users" wx:if="{{permissions.userManagement}}">
+        <text class="icon">👥</text>
+        <text class="text">用户管理</text>
+      </view>
+      <view class="admin-btn" bindtap="goToAdmin" data-type="questions" wx:if="{{permissions.questionManagement}}">
+        <text class="icon">📚</text>
+        <text class="text">题库管理</text>
+      </view>
+      <view class="admin-btn" bindtap="goToAdmin" data-type="statistics" wx:if="{{permissions.statistics}}">
+        <text class="icon">📊</text>
+        <text class="text">统计报表</text>
+      </view>
+      <view class="admin-btn" bindtap="onExportData" wx:if="{{permissions.exportData}}">
+        <text class="icon">📥</text>
+        <text class="text">导出数据</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 普通用户统计入口 -->
+  <view class="section" wx:if="{{!isAdmin}}">
+    <view class="section-header">
+      <text class="section-title">我的统计</text>
+    </view>
+    <view class="stats-summary">
+      <view class="stats-row">
+        <text class="label">练习次数</text>
+        <text class="value">{{statistics.practice.count || 0}} 次</text>
+      </view>
+      <view class="stats-row">
+        <text class="label">练习正确率</text>
+        <text class="value">{{statistics.practice.accuracy || 0}}%</text>
+      </view>
+      <view class="stats-row exam">
+        <text class="label">考试次数</text>
+        <text class="value">{{statistics.exam.count || 0}} 次</text>
+      </view>
+      <view class="stats-row exam">
+        <text class="label">考试正确率</text>
+        <text class="value">{{statistics.exam.accuracy || 0}}%</text>
+      </view>
+    </view>
+    <view class="user-stats-btn" bindtap="goToMyStatistics">
+      <text>查看详细统计</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 题库列表 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">题库列表</text>
+    </view>
+
+    <view class="bank-list">
+      <view
+        class="bank-card"
+        wx:for="{{questionBanks}}"
+        wx:key="_id"
+        bindtap="onBankTap"
+        data-id="{{item._id}}"
+        data-name="{{item.name}}"
+      >
+        <view class="bank-info">
+          <text class="bank-name">{{item.name}}</text>
+          <text class="bank-category">{{item.category}}</text>
+        </view>
+        <view class="bank-stats">
+          <view class="stat-item">
+            <text class="icon">📝</text>
+            <text class="text">{{item.questionCount}}题</text>
+          </view>
+        </view>
+        <view class="bank-action">
+          <text class="arrow">›</text>
+        </view>
+      </view>
+
+      <view wx:if="{{questionBanks.length === 0}}" class="empty-state">
+        <text class="empty-icon">📚</text>
+        <text class="empty-text">暂无题库</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近练习 -->
+  <view class="section" wx:if="{{recentPapers.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">最近练习</text>
+    </view>
+
+    <view class="paper-list">
+      <view
+        class="paper-card"
+        wx:for="{{recentPapers}}"
+        wx:key="_id"
+        bindtap="onPaperTap"
+        data-id="{{item._id}}"
+      >
+        <view class="paper-info">
+          <text class="paper-name">{{item.bankName}}</text>
+          <text class="paper-time">{{item.submitTime}}</text>
+        </view>
+        <view class="paper-score">
+          <text class="score {{item.score >= 60 ? 'pass' : 'fail'}}">{{item.score}}分</text>
+          <text class="accuracy">正确率: {{item.accuracy}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 个人中心入口 -->
+  <view class="section profile-section">
+    <view class="profile-card" bindtap="goToProfile">
+      <view class="profile-left">
+        <text class="profile-icon">👤</text>
+        <view class="profile-info">
+          <text class="profile-title">个人中心</text>
+          <text class="profile-desc">修改个人信息、密码</text>
+        </view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,109 @@
+<!-- pages/admin/invitationCode/invitationCode.wxml -->
+<view class="container">
+  <!-- 标签页 -->
+  <view class="tabs">
+    <view 
+      class="tab {{currentTab === 'unused' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="unused"
+    >
+      未使用 ({{unusedCodes.length}})
+    </view>
+    <view 
+      class="tab {{currentTab === 'used' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="used"
+    >
+      已使用 ({{usedCodes.length}})
+    </view>
+  </view>
+
+  <!-- 未使用列表 -->
+  <view class="code-list" wx:if="{{currentTab === 'unused'}}">
+    <view wx:if="{{unusedCodes.length === 0}}" class="empty-state">
+      <text class="empty-icon">🔑</text>
+      <text class="empty-text">暂无未使用的邀请码</text>
+      <text class="empty-hint">点击下方按钮生成新的邀请码</text>
+    </view>
+
+    <view 
+      class="code-card"
+      wx:for="{{unusedCodes}}"
+      wx:key="_id"
+    >
+      <view class="code-header">
+        <text class="code-value">{{item.code}}</text>
+        <text class="code-status unused">未使用</text>
+      </view>
+      <view class="code-info">
+        <text class="code-time">创建时间：{{item.createdAtStr}}</text>
+        <text class="code-permissions">权限：全部权限</text>
+      </view>
+      <view class="code-actions">
+        <view class="action-btn copy" bindtap="onCopyCode" data-code="{{item.code}}">
+          <text>复制</text>
+        </view>
+        <view class="action-btn delete" bindtap="onDeleteCode" data-id="{{item._id}}">
+          <text>删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 已使用列表 -->
+  <view class="code-list" wx:if="{{currentTab === 'used'}}">
+    <view wx:if="{{usedCodes.length === 0}}" class="empty-state">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无已使用的邀请码</text>
+    </view>
+
+    <view 
+      class="code-card"
+      wx:for="{{usedCodes}}"
+      wx:key="_id"
+    >
+      <view class="code-header">
+        <text class="code-value">{{item.code}}</text>
+        <text class="code-status used">已使用</text>
+      </view>
+      <view class="code-info">
+        <text class="code-time">创建时间：{{item.createdAtStr}}</text>
+        <text class="code-time">使用时间：{{item.usedAtStr}}</text>
+        <text class="code-permissions">权限：全部权限</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-btn" wx:if="{{isMainAdmin}}">
+    <button class="generate-btn" bindtap="onShowGenerateModal">生成邀请码</button>
+  </view>
+
+  <!-- 生成邀请码弹窗 -->
+  <view class="modal-mask" wx:if="{{showGenerateModal}}" bindtap="onCloseModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">生成邀请码</text>
+        <text class="modal-close" bindtap="onCloseModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="modal-desc-box">
+          <text class="modal-desc-title">主管理员邀请码</text>
+          <text class="modal-desc">使用该邀请码注册的用户将自动成为主管理员，拥有所有权限：</text>
+          <view class="permission-tags">
+            <text class="permission-tag">用户管理</text>
+            <text class="permission-tag">题库管理</text>
+            <text class="permission-tag">统计报表</text>
+            <text class="permission-tag">导出数据</text>
+          </view>
+          <text class="modal-desc" style="margin-top: 20rpx;">邀请码有效期为10分钟，仅可使用一次</text>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="onCloseModal">取消</button>
+        <button class="confirm-btn" bindtap="onGenerateCode">生成</button>
+      </view>
+    </view>
+  </view>
+
+</view>

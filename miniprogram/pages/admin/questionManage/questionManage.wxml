@@ -1,0 +1,28 @@
+<!--pages/admin/questionManage/questionManage.wxml-->
+<view class="container">
+  <!-- 操作栏 -->
+  <view class="action-bar">
+    <button class="btn-primary" bindtap="onUploadBank">导入题库</button>
+    <button class="btn-secondary" bindtap="onDownloadTemplate">下载模板</button>
+  </view>
+
+  <!-- 题库列表 -->
+  <view class="bank-list">
+    <view class="bank-card" wx:for="{{questionBanks}}" wx:key="_id">
+      <view class="bank-header">
+        <text class="bank-name">{{item.name}}</text>
+        <text class="bank-category">{{item.category || '通用'}}</text>
+      </view>
+      <view class="bank-stats">
+        <text class="stat">题目数: {{item.questionCount || 0}}</text>
+      </view>
+      <view class="bank-actions">
+        <button class="btn-small btn-danger" bindtap="onDeleteBank" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+
+    <view wx:if="{{questionBanks.length === 0}}" class="empty-state">
+      <text>暂无题库</text>
+    </view>
+  </view>
+</view>
